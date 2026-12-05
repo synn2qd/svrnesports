@@ -3,11 +3,14 @@
 ## Live setup: GitHub Pages at https://svrnesports.org
 
 The site is published from this repository by GitHub Actions (`.github/workflows/deploy.yml`).
-Every push to `main` runs `npm ci` and `npm run build`, then publishes `./out`. Nothing else to do:
-edit a file (even in GitHub's web editor), commit to `main`, and the live site updates in a few minutes.
+Every push to `main` runs `npm ci` and `npm run build`, then pushes `./out` to the `gh-pages` branch,
+which GitHub Pages serves. Nothing else to do: edit a file (even in GitHub's web editor), commit to
+`main`, and the live site updates in a few minutes. Never edit the `gh-pages` branch by hand; it is
+replaced on every deploy.
 
-- Repository settings → Pages → Source: **GitHub Actions**; Custom domain: **svrnesports.org**; Enforce HTTPS: on.
-- `public/CNAME` and `public/.nojekyll` are there for GitHub Pages. Leave them in place.
+- Repository settings → Pages → Source: **Deploy from a branch**, branch **gh-pages**, folder **/ (root)**;
+  Custom domain: **svrnesports.org**; Enforce HTTPS: on.
+- `public/CNAME` (the custom domain) and `public/.nojekyll` are there for GitHub Pages. Leave them in place.
 - GitHub Pages on the free plan needs the repository to be public.
 
 DNS records at the registrar (Spaceship):
