@@ -13,17 +13,25 @@ replaced on every deploy.
 - `public/CNAME` (the custom domain) and `public/.nojekyll` are there for GitHub Pages. Leave them in place.
 - GitHub Pages on the free plan needs the repository to be public.
 
-DNS records at the registrar (Spaceship):
+The domain is registered at Spaceship, but its DNS is hosted at Cloudflare (nameservers
+`alberto.ns.cloudflare.com` and `gene.ns.cloudflare.com`). Edit records in the Cloudflare dashboard,
+not at Spaceship.
 
-| Type | Host | Value |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | synn2qd.github.io |
+| Type | Host | Value | Proxy status |
+|---|---|---|---|
+| A | @ | 185.199.108.153 | DNS only |
+| A | @ | 185.199.109.153 | DNS only |
+| A | @ | 185.199.110.153 | DNS only |
+| A | @ | 185.199.111.153 | DNS only |
+| CNAME | www | synn2qd.github.io | DNS only |
+
+Keep all five on **DNS only** (grey cloud). Proxied (orange cloud) records stop GitHub Pages from
+issuing and renewing the HTTPS certificate.
 
 `www.svrnesports.org` redirects to `svrnesports.org` automatically once both are set.
+
+DNSSEC is off. Before changing nameservers again, make sure it is still off at the registrar, or the
+domain stops resolving until the old record expires.
 
 ## Other free static hosts
 
