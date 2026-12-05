@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ── SOVEREIGN brand tokens ─────────────────────────────── */
+:root {
+  --sv-black: #000000;
+  --sv-obsidian: #080808;
+  --sv-graphite: #181818;
+  --sv-dark-grey: #303030;
+  --sv-silver: #b5b5b5;
+  --sv-off-white: #f2f2f2;
+  --sv-white: #ffffff;
+  --sv-cut: 26.565deg; /* the emblem's 1:2 diagonal */
+  --sv-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --sv-header-h: 4.5rem;
+}
+
+@theme inline {
+  --color-black: var(--sv-black);
+  --color-obsidian: var(--sv-obsidian);
+  --color-graphite: var(--sv-graphite);
+  --color-dark-grey: var(--sv-dark-grey);
+  --color-silver: var(--sv-silver);
+  --color-off-white: var(--sv-off-white);
+  --color-white: var(--sv-white);
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+body {
+  background: var(--sv-obsidian);
+  color: var(--sv-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--sv-white); color: var(--sv-black); }
+:focus-visible { outline: 2px solid var(--sv-white); outline-offset: 3px; }
+.on-light :focus-visible { outline-color: var(--sv-black); }
+
+@layer components {
+  .wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--sv-gutter); }
+
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.002em;
+    font-weight: 400;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .body-copy { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.6; }
+
+  /* Square, precise buttons — no radius, no glow. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+    min-height: 3.25rem; padding: 0 1.75rem;
+    font-weight: 600; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid currentColor;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+    white-space: nowrap;
+  }
+  .btn-solid { background: var(--sv-white); color: var(--sv-black); border-color: var(--sv-white); }
+  .btn-solid:hover { background: transparent; color: var(--sv-white); }
+  .btn-ghost { color: var(--sv-white); }
+  .btn-ghost:hover { background: var(--sv-white); color: var(--sv-black); }
+  .on-light .btn-solid { background: var(--sv-black); color: var(--sv-white); border-color: var(--sv-black); }
+  .on-light .btn-solid:hover { background: transparent; color: var(--sv-black); }
+  .on-light .btn-ghost { color: var(--sv-black); }
+  .on-light .btn-ghost:hover { background: var(--sv-black); color: var(--sv-white); }
+  .btn .arrow { transition: transform .25s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* Underline that draws in from the left */
+  .u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1); padding-bottom: 2px; }
+  .u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
+
+  /* Print halftone (dots), used sparingly */
+  .halftone { background-image: radial-gradient(circle at center, currentColor 0 34%, transparent 36%); background-size: 7px 7px; }
+  .halftone-fade { -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
+
+  /* Precision cut on the emblem's angle */
+  .cut-right { clip-path: polygon(0 0, 100% 0, calc(100% - 3rem) 100%, 0 100%); }
+  .cut-left { clip-path: polygon(3rem 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* Fine print grain overlay */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .marquee-track { display: flex; width: max-content; animation: sv-marquee 38s linear infinite; }
+}
+
+@keyframes sv-marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
