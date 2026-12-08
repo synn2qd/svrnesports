@@ -17,6 +17,21 @@ export const PRE_LAUNCH = true;
 
 The APPAREL menu item always opens the internal /apparel/ page. Only the bag icon and "Shop now" go to Shopify.
 
+## 1b. Countdown teaser — `src/config/site.ts`
+
+```ts
+export const teaser = { enabled: true, target: "2027-01-01T00:00:00-05:00", ... };
+```
+
+While `enabled` is `true`, the home page opens with the "01/01" countdown instead of the regular hero.
+The rest of the home page and every other page are unchanged.
+
+- `enabled: false` brings the regular hero back.
+- `target` is the moment the countdown hits zero, written with its UTC offset (`-05:00` is Eastern
+  Time in winter). When it gets there the numbers stay at zero and the headline switches to `headlineAfter`.
+- `headline`, `headlineAfter`, `dateLabel` and the blacked-out labels in `redacted` are plain text.
+- The big "01/01" itself lives in `src/components/home/TeaserHero.tsx`.
+
 ## 2. Shopify settings — `src/config/site.ts`
 
 - `storefrontUrl` — `https://sovereign2020.shop/`
