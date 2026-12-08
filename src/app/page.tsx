@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { site, teaser } from "@/config/site";
+import { site } from "@/config/site";
+import { teaser } from "@/config/teaser";
 import { allArticles } from "@/content/news";
 import { philosophy } from "@/content/brand";
 import { recruitment } from "@/content/esports";
@@ -23,7 +24,7 @@ export default function Home() {
   const news = allArticles().slice(0, 3);
   return (
     <>
-      {teaser.enabled ? <TeaserHero /> : <HomeHero />}
+      {teaser.enabled ? <TeaserHero name={site.name} established={site.established} /> : <HomeHero />}
       <TeamsFeature />
       {recruitment.open && <Marquee items={["Recruitment open", "Fortnite", "North America", site.hashtag]} />}
       <ApparelFeature />

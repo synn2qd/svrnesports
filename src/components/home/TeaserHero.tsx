@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { site, teaser } from "@/config/site";
+import { teaser } from "@/config/teaser";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
 const TARGET = new Date(teaser.target).getTime();
@@ -48,9 +48,10 @@ function Digits({ value }: { value: string }) {
 
 /**
  * Countdown teaser. A black field split along the emblem's diagonal, which doubles as the slash in "01/01".
- * It says when, and nothing else.
+ * It says when, and nothing else. It must not import src/config/site.ts or any content file:
+ * whatever it imports is sent to the browser, also while the rest of the site is locked away.
  */
-export default function TeaserHero() {
+export default function TeaserHero({ name, established }: { name: string; established: number }) {
   // null until the page is running in the browser, so the pre-built HTML never shows a stale time.
   const [parts, setParts] = useState<Parts | null>(null);
 
@@ -73,7 +74,7 @@ export default function TeaserHero() {
   return (
     <section aria-labelledby="teaser-title" className="grain relative isolate h-[100svh] min-h-[42rem] overflow-hidden bg-black">
       <h1 id="teaser-title" className="sr-only">
-        {site.name}. {teaser.headline} {teaser.dateLabel}.
+        {name}. {teaser.headline} {teaser.dateLabel}.
       </h1>
 
       <div className="wrap flex h-full flex-col justify-between pb-8 pt-[calc(var(--sv-header-h)+1.5rem)] md:pb-12">
@@ -82,7 +83,7 @@ export default function TeaserHero() {
             <span aria-hidden="true" className="teaser-pulse block h-2 w-2 bg-white" />
             Stand by
           </p>
-          <p className="eyebrow text-silver">Est. {site.established}</p>
+          <p className="eyebrow text-silver">Est. {established}</p>
         </motion.div>
 
         <div className="flex flex-col items-center">

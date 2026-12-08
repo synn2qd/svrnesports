@@ -27,23 +27,7 @@ export const site = {
 export const PRE_LAUNCH = true;
 // Product photography is ALWAYS shown, in both modes — pre-launch only changes buttons, links and prices.
 
-/**
- * TEASER
- * While `enabled` is true, the home page opens with the countdown teaser instead of the regular hero.
- * Set it to false to bring the regular hero back. Nothing else needs to change.
- */
-export const teaser = {
-  enabled: true,
-  /** The moment the countdown reaches zero: midnight Eastern Time at the start of January 1, 2027. */
-  target: "2027-01-01T00:00:00-05:00",
-  /** The date as written in the "When" line. */
-  dateLabel: "01.01.27",
-  headline: "GET READY.",
-  /** Replaces the headline once the countdown has reached zero. */
-  headlineAfter: "IT'S TIME.",
-  /** Labels shown with their answers blacked out. */
-  redacted: ["What", "Who", "Where"],
-} as const;
+// The countdown teaser and the site lock have their own file: src/config/teaser.ts
 
 export const shopify = {
   /** Storefront root. While pre-launch this is the password / early-access page. */

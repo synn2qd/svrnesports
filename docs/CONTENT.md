@@ -17,20 +17,30 @@ export const PRE_LAUNCH = true;
 
 The APPAREL menu item always opens the internal /apparel/ page. Only the bag icon and "Shop now" go to Shopify.
 
-## 1b. Countdown teaser — `src/config/site.ts`
+## 1b. Countdown teaser and site lock — `src/config/teaser.ts`
 
 ```ts
-export const teaser = { enabled: true, target: "2027-01-01T00:00:00-05:00", ... };
+export const teaser = { enabled: true, lockdown: true, target: "2027-01-01T00:00:00-05:00", ... };
 ```
 
-While `enabled` is `true`, the home page opens with the "01/01" countdown instead of the regular hero.
-The rest of the home page and every other page are unchanged.
+| `enabled` | `lockdown` | What visitors get |
+|---|---|---|
+| `true` | `true` (now) | Only the "01/01" countdown. No menu, no footer, no other pages. Any other address shows the countdown too. |
+| `true` | `false` | The full site, with the countdown as the top of the home page. |
+| `false` | either | The full site with the regular hero. |
 
-- `enabled: false` brings the regular hero back.
+- **To open the site:** set `lockdown: false` (and `enabled: false` for the regular hero), then commit to `main`.
+  The countdown reaching zero does not open the site by itself.
 - `target` is the moment the countdown hits zero, written with its UTC offset (`-05:00` is Eastern
   Time in winter). When it gets there the numbers stay at zero and the headline switches to `headlineAfter`.
 - `headline`, `headlineAfter`, `dateLabel` and the blacked-out labels in `redacted` are plain text.
 - The big "01/01" itself lives in `src/components/home/TeaserHero.tsx`.
+
+How the lock works: while locked, `next.config.ts` only builds the `*.locked.tsx` files in `src/app`
+(a bare layout, the home page and the not-found page), so the other pages are never built, and
+`scripts/postbuild.mjs` removes the product photos and brand files from the export. There is no
+`robots.txt` or `sitemap.xml` while locked. This repository is public, so the source of the full
+site can still be read on GitHub.
 
 ## 2. Shopify settings — `src/config/site.ts`
 

@@ -69,5 +69,5 @@ Note: Vercel's free *Hobby* plan is for non-commercial use only, so it is not re
 
 - [ ] `site.url` matches the live domain
 - [ ] Homepage hero and shop buttons open https://sovereign2020.shop/
-- [ ] `/sitemap.xml` and `/robots.txt` load
+- [ ] `/sitemap.xml` and `/robots.txt` load (not while the site is locked to the teaser, see `docs/CONTENT.md` 1b)
 - [ ] Share a page link on X/Discord and check the preview image
